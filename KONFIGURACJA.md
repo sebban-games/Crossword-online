@@ -32,7 +32,7 @@ Podwójne kliknięcie `index.html` też działa, ale wtedy nie ma service worker
 1. Wrzuć zawartość folderu do repozytorium (tu `sebban-games/Crossword-online`).
 2. W repozytorium wejdź w **Settings → Pages**, wybierz gałąź `main` i folder `/ (root)`.
 3. Po minucie gra będzie pod `https://sebban-games.github.io/Crossword-online/`. Jeśli repozytorium nazwiesz inaczej albo przeniesiesz je do innej organizacji, popraw link na początku `README.md`.
-4. Przy każdej kolejnej wersji podbij nazwę `CACHE` w `sw.js` (obecnie `krzyzowka-duel-v4`, następna to `krzyzowka-duel-v5`), żeby telefony pobrały nowe pliki.
+4. Przy każdej kolejnej wersji podbij nazwę `CACHE` w `sw.js` (obecnie `krzyzowka-duel-v5`, następna to `krzyzowka-duel-v6`), żeby telefony pobrały nowe pliki. Zmieniaj tylko numer po prefiksie `krzyzowka-duel-`.
 
 Po przeniesieniu gry na nowy adres stara zainstalowana aplikacja przestaje działać. Trzeba ją odinstalować i zainstalować z nowego linku.
 
@@ -267,15 +267,16 @@ Po publikacji sprawdź
 
 ## Wersje i aktualizacje
 
-* Wersję plików offline wyznacza nazwa `CACHE` w `sw.js`. Obecna wersja to `krzyzowka-duel-v4` (przycisk instalacji, stałe pozycje graczy na jednym urządzeniu). Wersja `krzyzowka-duel-v3` dodała animacje, dźwięki i przycisk wyciszenia. Wersja `krzyzowka-duel-v2` wprowadziła wygląd Modern Teal Signature, nowe ikony, kopiowanie kodu, pasek czasu, przełącznik motywu, anonimowe logowanie i ostrzejsze reguły bazy.
+* Wersję plików offline wyznacza nazwa `CACHE` w `sw.js`. Obecna wersja to `krzyzowka-duel-v5` (service worker usuwa i czyta wyłącznie pamięci o prefiksie `krzyzowka-duel-`, żeby nie kasować pamięci innych gier z tej domeny). Wersja `krzyzowka-duel-v4` dodała przycisk instalacji i stałe pozycje graczy na jednym urządzeniu. Wersja `krzyzowka-duel-v3` dodała animacje, dźwięki i przycisk wyciszenia. Wersja `krzyzowka-duel-v2` wprowadziła wygląd Modern Teal Signature, nowe ikony, kopiowanie kodu, pasek czasu, przełącznik motywu, anonimowe logowanie i ostrzejsze reguły bazy.
 * Po zmianie dowolnego pliku podbij numer o jeden.
+* Pamięć podręczna jest wspólna dla całej domeny `sebban-games.github.io`. Prefiks `krzyzowka-duel-` jest stały i nie może się pokrywać z prefiksami innych gier na tej domenie (`inhumachine-` i `inhumachine.` dla INHUMACHINE, `kf-` dla Koła Fortuny). Nigdy nie wracaj do usuwania wszystkich pamięci o innej nazwie niż własna.
 * Zmiana formatu dokumentu gry w Firestore wymaga sprawdzenia `firestore.rules` i komunikatu dla starych gier w funkcji `enter`.
 
 ## Struktura
 
 ```
 index.html              cała gra, czyli ekrany, style i tokeny wyglądu, ustawienia, poziomy, logika, animacje i dźwięki
-sw.js                   service worker (najpierw sieć, bez sieci kopia z pamięci, czcionki z pamięci)
+sw.js                   service worker (najpierw sieć, bez sieci kopia z własnej pamięci, czcionki z pamięci, kasuje tylko pamięci z prefiksem krzyzowka-duel-)
 manifest.webmanifest    PWA, tożsamość, nazwa, kolory, ikony
 icon-192.png, icon-512.png            ikony aplikacji z zaokrąglonymi rogami
 icon-maskable-512.png                 ikona maskowalna dla Androida (pełne tło)
